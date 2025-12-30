@@ -5,7 +5,7 @@ export = {
   description: 'Makes a command only work in some channels.',
   category: 'Configuration',
 
-  permissions: ['ADMINISTRATOR'],
+  permissions: ['Administrator'],
 
   minArgs: 1,
   maxArgs: 2,

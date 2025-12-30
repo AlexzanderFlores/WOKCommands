@@ -1,11 +1,11 @@
 import { Guild, GuildMember, Message, User } from 'discord.js'
-import WOKCommands from '..'
+import Spacebot from '..'
 import Command from '../Command'
 
 export = (
   guild: Guild | null,
   command: Command,
-  instance: WOKCommands,
+  instance: Spacebot,
   member: GuildMember,
   user: User,
   reply: Function

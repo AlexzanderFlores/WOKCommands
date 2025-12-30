@@ -5,7 +5,7 @@ export = {
   description: 'Specifies what role each command requires.',
   category: 'Configuration',
 
-  permissions: ['ADMINISTRATOR'],
+  permissions: ['Administrator'],
   aliases: ['requiredroles', 'requirerole', 'requireroles'],
 
   minArgs: 2,

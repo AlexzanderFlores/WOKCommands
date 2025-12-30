@@ -7,20 +7,20 @@ import {
   CommandInteractionOptionResolver,
   Guild,
   GuildMember,
-  MessageEmbed,
+  EmbedBuilder,
   User,
 } from 'discord.js'
 import path from 'path'
 
 import getAllFiles from './get-all-files'
-import WOKCommands from '.'
+import Spacebot from '.'
 
 class SlashCommands {
   private _client: Client
-  private _instance: WOKCommands
+  private _instance: Spacebot
   private _commandChecks: Map<String, Function> = new Map()
 
-  constructor(instance: WOKCommands, listen: boolean, typeScript?: boolean) {
+  constructor(instance: Spacebot, listen: boolean, typeScript?: boolean) {
     this._instance = instance
     this._client = instance.client
 
@@ -36,7 +36,7 @@ class SlashCommands {
     }
 
     const replyFromCheck = async (
-      reply: string | MessageEmbed | MessageEmbed[],
+      reply: string | EmbedBuilder | EmbedBuilder[],
       interaction: CommandInteraction
     ) => {
       if (!reply) {
@@ -105,7 +105,7 @@ class SlashCommands {
               this._instance,
               member,
               user,
-              (reply: string | MessageEmbed) => {
+              (reply: string | EmbedBuilder) => {
                 return replyFromCheck(reply, interaction)
               },
               args,
@@ -190,7 +190,7 @@ class SlashCommands {
         optionsChanged
       ) {
         console.log(
-          `WOKCommands > Updating${
+          `Spacebot > Updating${
             guildId ? ' guild' : ''
           } slash command "${name}"`
         )
@@ -207,7 +207,7 @@ class SlashCommands {
 
     if (commands) {
       console.log(
-        `WOKCommands > Creating${
+        `Spacebot > Creating${
           guildId ? ' guild' : ''
         } slash command "${name}"`
       )
@@ -233,7 +233,7 @@ class SlashCommands {
       const cmd = commands.cache.get(commandId)
       if (cmd) {
         console.log(
-          `WOKCommands > Deleting${guildId ? ' guild' : ''} slash command "${
+          `Spacebot > Deleting${guildId ? ' guild' : ''} slash command "${
             cmd.name
           }"`
         )

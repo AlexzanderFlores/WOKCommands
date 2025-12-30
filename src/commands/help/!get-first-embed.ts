@@ -1,9 +1,9 @@
-import { Message, MessageEmbed, PartialMessage } from 'discord.js'
-import WOKCommands from '../../'
+import { Message, EmbedBuilder, PartialMessage } from 'discord.js'
+import Spacebot from '../../'
 
 const getFirstEmbed = (
   message: Message | PartialMessage,
-  instance: WOKCommands
+  instance: Spacebot
 ) => {
   const { guild, member } = message
 
@@ -12,7 +12,7 @@ const getFirstEmbed = (
     messageHandler,
   } = instance
 
-  const embed = new MessageEmbed()
+  const embed = new EmbedBuilder()
     .setTitle(
       `${instance.displayName} ${messageHandler.getEmbed(
         guild,
@@ -36,7 +36,7 @@ const getFirstEmbed = (
     }
   } = {}
 
-  const isAdmin = member && member.permissions.has('ADMINISTRATOR')
+  const isAdmin = member && member.permissions.has('Administrator')
 
   for (const { category, testOnly } of commands) {
     if (

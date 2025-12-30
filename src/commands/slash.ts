@@ -1,11 +1,11 @@
-import { ApplicationCommand, MessageEmbed } from 'discord.js'
+import { ApplicationCommand, EmbedBuilder } from 'discord.js'
 import { ICallbackObject, ICommand } from '../..'
 
 export = {
   description: 'Allows the bot developers to manage existing slash commands',
   category: 'Configuration',
 
-  permissions: ['ADMINISTRATOR'],
+  permissions: ['Administrator'],
 
   maxArgs: 1,
   expectedArgs: '[command-id]',
@@ -69,16 +69,16 @@ export = {
       allSlashCommands.push('None')
     }
 
-    const embed = new MessageEmbed().addField(
-      'How to delete a slash command:',
-      `${instance.getPrefix(guild)}slash <command-id>`
-    )
+    const embed = new EmbedBuilder().addFields({
+      name: 'How to delete a slash command:',
+      value: `${instance.getPrefix(guild)}slash <command-id>`,
+    })
 
     for (let a = 0; a < allSlashCommands.length; ++a) {
-      embed.addField(
-        `Global slash commands:${a === 0 ? '' : ' (Continued)'}`,
-        allSlashCommands[a]
-      )
+      embed.addFields({
+        name: `Global slash commands:${a === 0 ? '' : ' (Continued)'}`,
+        value: allSlashCommands[a],
+      })
     }
 
     if (guild) {
@@ -110,10 +110,10 @@ export = {
       }
 
       for (let a = 0; a < guildOnlyCommands.length; ++a) {
-        embed.addField(
-          `Guild slash commands:${a === 0 ? '' : ' (Continued)'}`,
-          guildOnlyCommands[a]
-        )
+        embed.addFields({
+          name: `Guild slash commands:${a === 0 ? '' : ' (Continued)'}`,
+          value: guildOnlyCommands[a],
+        })
       }
     }
 

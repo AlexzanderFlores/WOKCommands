@@ -180,19 +180,18 @@ class Command {
             this._cooldownDuration < 60) {
             throw new Error(`Invalid ${type} format! The minimum duration for a global cooldown is 1m.`);
         }
-        const moreInfo = ' For more information please see https://docs.wornoffkeys.com/commands/command-cooldowns';
         if (this._cooldownDuration < 1) {
-            throw new Error(`Invalid ${type} format! Durations must be at least 1.${moreInfo}`);
+            throw new Error(`Invalid ${type} format! Durations must be at least 1.`);
         }
         if ((this._cooldownChar === 's' || this._cooldownChar === 'm') &&
             this._cooldownDuration > 60) {
-            throw new Error(`Invalid ${type} format! Second or minute durations cannot exceed 60.${moreInfo}`);
+            throw new Error(`Invalid ${type} format! Second or minute durations cannot exceed 60.`);
         }
         if (this._cooldownChar === 'h' && this._cooldownDuration > 24) {
-            throw new Error(`Invalid ${type} format! Hour durations cannot exceed 24.${moreInfo}`);
+            throw new Error(`Invalid ${type} format! Hour durations cannot exceed 24.`);
         }
         if (this._cooldownChar === 'd' && this._cooldownDuration > 365) {
-            throw new Error(`Invalid ${type} format! Day durations cannot exceed 365.${moreInfo}`);
+            throw new Error(`Invalid ${type} format! Day durations cannot exceed 365.`);
         }
     }
     get hidden() {
@@ -210,7 +209,7 @@ class Command {
             (this._cooldownChar === 'm' && this._cooldownDuration >= 5)) {
             this._databaseCooldown = true;
             if (!this.instance.isDBConnected()) {
-                console.warn(`WOKCommands > A database connection is STRONGLY RECOMMENDED for cooldowns of 5 minutes or more.`);
+                console.warn(`Spacebot > A database connection is STRONGLY RECOMMENDED for cooldowns of 5 minutes or more.`);
             }
         }
     }

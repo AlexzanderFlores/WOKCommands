@@ -5,7 +5,7 @@ export = {
   description: 'Displays or sets the prefix for the current guild',
   category: 'Configuration',
 
-  permissions: ['ADMINISTRATOR'],
+  permissions: ['Administrator'],
 
   maxArgs: 1,
   expectedArgs: '[prefix]',

@@ -14,6 +14,6 @@ const schema = new Schema({
   },
 })
 
-const name = 'wokcommands-required-roles'
+const name = 'spacebot-required-roles'
 
 export = mongoose.models[name] || mongoose.model(name, schema, name)

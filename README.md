@@ -1,29 +1,155 @@
-<a href='http://wornoffkeys.com/discord?from=wokcommands-npm' target='_blank'>![alt Discord](https://img.shields.io/discord/464316540490088448?color=7289da&logo=discord&logoColor=white)</a> <a href='https://github.com/AlexzanderFlores/WOKCommands' target='_blank'>![alt GitHub Repo](https://img.shields.io/github/stars/AlexzanderFlores/WOKCommands?style=social)</a>
+# Spacebot
 
-<a href='https://nodei.co/npm/wokcommands/' target='_blank'>![alt WOKCommands](https://nodei.co/npm/wokcommands.png)</a>
+Spacebot is a modern, feature-rich Discord.js command handler library. Built on Discord.js v14, it provides an easy-to-use framework for creating Discord bots with slash commands, permissions, cooldowns, and more.
 
-# WOKCommands
+## Features
 
-WOKCommands is a Discord.JS command handler made by [Worn Off Keys](https://youtube.com/wornoffkeys). The goal of this package is to make it simple and easy to get your bot off the ground without worrying about your own command handler.
+- ✨ **Modern Discord.js v14** - Built for the latest Discord features
+- 🎯 **Slash Commands** - Full support for Discord's slash commands
+- 📝 **Prefix Commands** - Traditional message-based commands
+- 🔒 **Permission System** - Role and permission-based command restrictions
+- ⏱️ **Cooldown System** - Per-user and global cooldowns with MongoDB persistence
+- 🌍 **Multi-Language Support** - Built-in internationalization
+- 🎨 **Category System** - Organize commands with custom categories
+- 🗄️ **MongoDB Integration** - Optional database support for persistence
+- 📦 **TypeScript Support** - Full TypeScript support with type definitions
 
-# Documentation
-
-The official documentation can be found here: https://docs.wornoffkeys.com
-
-# Installation
+## Installation
 
 **NPM**
 
 ```bash
-npm install wokcommands
+npm install spacebot
 ```
 
-Development Build
+**Yarn**
 
 ```bash
-npm install github:AlexzanderFlores/WOKCommands#dev
+yarn add spacebot
 ```
 
-# Support & Feature Requests
+## Quick Start
 
-This package is looking for feedback and ideas to help cover more use cases. If you have any ideas feel free to share them within the "💡 ｜ suggestions" channel in the [Worn Off Keys Discord server](http://wornoffkeys.com/discord).
+```javascript
+const { Client, IntentsBitField } = require('discord.js');
+const Spacebot = require('spacebot');
+const path = require('path');
+
+const client = new Client({
+  intents: [
+    IntentsBitField.Flags.Guilds,
+    IntentsBitField.Flags.GuildMessages,
+    IntentsBitField.Flags.MessageContent,
+  ],
+});
+
+client.on('ready', () => {
+  new Spacebot(client, {
+    commandsDir: path.join(__dirname, 'commands'),
+    featuresDir: path.join(__dirname, 'features'),
+    testServers: ['YOUR_TEST_SERVER_ID'],
+    botOwners: ['YOUR_USER_ID'],
+    mongoUri: process.env.MONGO_URI, // Optional
+  });
+});
+
+client.login(process.env.BOT_TOKEN);
+```
+
+## Creating Commands
+
+### Slash Command Example
+
+```javascript
+module.exports = {
+  category: 'Utility',
+  description: 'Ping command',
+
+  slash: true, // or 'both' for slash and prefix
+
+  callback: ({ interaction }) => {
+    return 'Pong!';
+  },
+};
+```
+
+### Prefix Command Example
+
+```javascript
+module.exports = {
+  category: 'Utility',
+  description: 'Ping command',
+
+  aliases: ['pong'],
+
+  callback: ({ message }) => {
+    return 'Pong!';
+  },
+};
+```
+
+## Configuration Options
+
+| Option | Type | Description | Default |
+|--------|------|-------------|---------|
+| `commandsDir` | string | Absolute path to commands directory | Required |
+| `featuresDir` | string | Absolute path to features directory | Optional |
+| `mongoUri` | string | MongoDB connection URI | Optional |
+| `testServers` | string[] | Guild IDs for testing commands | [] |
+| `botOwners` | string[] | User IDs of bot owners | [] |
+| `defaultLanguage` | string | Default language for messages | 'english' |
+| `ephemeral` | boolean | Slash commands reply ephemerally | true |
+| `showWarns` | boolean | Show warning messages | true |
+| `typeScript` | boolean | Enable TypeScript support | false |
+
+## Command Options
+
+### Basic Options
+- `category` - Command category for organization
+- `description` - Command description (required for slash commands)
+- `aliases` / `names` - Alternative command names
+- `slash` - Enable as slash command (true, false, or 'both')
+
+### Permissions & Access
+- `permissions` / `requiredPermissions` - Required Discord permissions
+- `requireRoles` - Require specific roles
+- `ownerOnly` - Restrict to bot owners only
+- `guildOnly` - Disable in DMs
+- `testOnly` - Only available in test servers
+
+### Arguments
+- `minArgs` - Minimum required arguments
+- `maxArgs` - Maximum allowed arguments
+- `expectedArgs` - Argument format string
+- `syntaxError` - Custom error messages per language
+
+### Advanced
+- `cooldown` - Per-user cooldown (e.g., "5s", "1m")
+- `globalCooldown` - Global cooldown (minimum 1m)
+- `hidden` - Hide from help command
+- `options` - Slash command options array
+
+## Documentation
+
+For detailed documentation, examples, and guides, visit our [GitHub repository](https://github.com/VicToMeyeZR/WOKCommands).
+
+## Support
+
+If you need help or have questions, please open an issue on our [GitHub repository](https://github.com/VicToMeyeZR/WOKCommands/issues).
+
+## Migration from WOKCommands
+
+Spacebot is a modernized fork of WOKCommands with the following improvements:
+- Updated to Discord.js v14
+- Modern ES modules and TypeScript support
+- Improved performance and reliability
+- Updated database collection names (prefix: `spacebot-` instead of `wokcommands-`)
+
+To migrate, simply:
+1. Update your imports from `wokcommands` to `spacebot`
+2. Update class name from `WOKCommands` to `Spacebot`
+3. Install the latest dependencies
+
+## License
+
+MIT License - see LICENSE file for details.

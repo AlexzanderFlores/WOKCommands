@@ -53,9 +53,9 @@ module.exports = {
         else {
             allSlashCommands.push('None');
         }
-        const embed = new discord_js_1.MessageEmbed().addField('How to delete a slash command:', `${instance.getPrefix(guild)}slash <command-id>`);
+        const embed = new discord_js_1.EmbedBuilder().addFields('How to delete a slash command:', `${instance.getPrefix(guild)}slash <command-id>`);
         for (let a = 0; a < allSlashCommands.length; ++a) {
-            embed.addField(`Global slash commands:${a === 0 ? '' : ' (Continued)'}`, allSlashCommands[a]);
+            embed.addFields(`Global slash commands:${a === 0 ? '' : ' (Continued)'}`, allSlashCommands[a]);
         }
         if (guild) {
             const guildOnly = await slashCommands.get(guild.id);
@@ -82,7 +82,7 @@ module.exports = {
                 guildOnlyCommands[0] = 'None';
             }
             for (let a = 0; a < guildOnlyCommands.length; ++a) {
-                embed.addField(`Guild slash commands:${a === 0 ? '' : ' (Continued)'}`, guildOnlyCommands[a]);
+                embed.addFields(`Guild slash commands:${a === 0 ? '' : ' (Continued)'}`, guildOnlyCommands[a]);
             }
         }
         if (instance.color) {

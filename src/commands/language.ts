@@ -7,7 +7,7 @@ export = {
   category: 'Configuration',
 
   aliases: ['lang'],
-  permissions: ['ADMINISTRATOR'],
+  permissions: ['Administrator'],
 
   maxArgs: 1,
   expectedArgs: '[language]',

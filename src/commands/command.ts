@@ -5,7 +5,7 @@ export = {
   description: 'Enables or disables a command for this guild',
   category: 'Configuration',
 
-  permissions: ['ADMINISTRATOR'],
+  permissions: ['Administrator'],
 
   minArgs: 2,
   maxArgs: 2,

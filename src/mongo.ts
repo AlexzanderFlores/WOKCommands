@@ -1,5 +1,5 @@
 import mongoose, { Connection } from 'mongoose'
-import WOKCommands from '.'
+import Spacebot from '.'
 import Events from './enums/Events'
 
 const results: {
@@ -13,14 +13,11 @@ const results: {
 
 export default async (
   mongoPath: string,
-  instance: WOKCommands,
+  instance: Spacebot,
   dbOptions = {}
 ) => {
-  const options = {
-    keepAlive: true,
-    ...dbOptions,
-  }
-  await mongoose.connect(mongoPath, options)
+  // Mongoose 8 handles connection options automatically
+  await mongoose.connect(mongoPath, dbOptions)
 
   const { connection } = mongoose
   const state = results[connection.readyState] || 'Unknown'

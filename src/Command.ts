@@ -1,12 +1,12 @@
-import { Client, Guild, Message, MessageEmbed } from 'discord.js'
-import WOKCommands from '.'
+import { Client, Guild, Message, EmbedBuilder } from 'discord.js'
+import Spacebot from '.'
 
 import permissions from './permissions'
 import cooldownSchema from './models/cooldown'
 import { ICommand } from '../typings'
 
 class Command {
-  private instance: WOKCommands
+  private instance: Spacebot
   private client: Client
   private _names: string[] = []
   private _category = ''
@@ -36,7 +36,7 @@ class Command {
   private _requiredChannels: Map<String, String[]> = new Map() // <GuildID-Command, Channel IDs>
 
   constructor(
-    instance: WOKCommands,
+    instance: Spacebot,
     client: Client,
     names: string[],
     callback: Function,
@@ -257,12 +257,9 @@ class Command {
       )
     }
 
-    const moreInfo =
-      ' For more information please see https://docs.wornoffkeys.com/commands/command-cooldowns'
-
     if (this._cooldownDuration < 1) {
       throw new Error(
-        `Invalid ${type} format! Durations must be at least 1.${moreInfo}`
+        `Invalid ${type} format! Durations must be at least 1.`
       )
     }
 
@@ -271,19 +268,19 @@ class Command {
       this._cooldownDuration > 60
     ) {
       throw new Error(
-        `Invalid ${type} format! Second or minute durations cannot exceed 60.${moreInfo}`
+        `Invalid ${type} format! Second or minute durations cannot exceed 60.`
       )
     }
 
     if (this._cooldownChar === 'h' && this._cooldownDuration > 24) {
       throw new Error(
-        `Invalid ${type} format! Hour durations cannot exceed 24.${moreInfo}`
+        `Invalid ${type} format! Hour durations cannot exceed 24.`
       )
     }
 
     if (this._cooldownChar === 'd' && this._cooldownDuration > 365) {
       throw new Error(
-        `Invalid ${type} format! Day durations cannot exceed 365.${moreInfo}`
+        `Invalid ${type} format! Day durations cannot exceed 365.`
       )
     }
   }
@@ -310,7 +307,7 @@ class Command {
 
       if (!this.instance.isDBConnected()) {
         console.warn(
-          `WOKCommands > A database connection is STRONGLY RECOMMENDED for cooldowns of 5 minutes or more.`
+          `Spacebot > A database connection is STRONGLY RECOMMENDED for cooldowns of 5 minutes or more.`
         )
       }
     }

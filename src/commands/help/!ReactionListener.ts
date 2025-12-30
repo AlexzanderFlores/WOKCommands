@@ -1,14 +1,14 @@
 import {
   Guild,
   Message,
-  MessageEmbed,
+  EmbedBuilder,
   MessageReaction,
   PartialMessage,
   PartialMessageReaction,
   PartialUser,
   User,
 } from 'discord.js'
-import WOKCommands from '../..'
+import Spacebot from '../..'
 import { ICommand } from '../../../typings'
 import getFirstEmbed from './!get-first-embed'
 
@@ -27,11 +27,11 @@ const /**
   }
 
 class ReactionHandler {
-  instance: WOKCommands
+  instance: Spacebot
   reaction: MessageReaction | PartialMessageReaction
   user: PartialUser | User
   message: Message | PartialMessage
-  embed!: MessageEmbed
+  embed!: EmbedBuilder
   guild: Guild | null = null
   emojiName: string | null = ''
   emojiId = ''
@@ -39,7 +39,7 @@ class ReactionHandler {
   pageLimit = 3
 
   constructor(
-    instance: WOKCommands,
+    instance: Spacebot,
     reaction: MessageReaction | PartialMessageReaction,
     user: PartialUser | User
   ) {
@@ -80,7 +80,7 @@ class ReactionHandler {
   canBotRemoveReaction = () => {
     return (
       this.message.channel.type !== 'DM' &&
-      this.message.member?.permissions.has('MANAGE_MESSAGES')
+      this.message.member?.permissions.has('ManageMessages')
     )
   }
 
@@ -186,7 +186,7 @@ class ReactionHandler {
 
   static getHelp = (
     command: ICommand,
-    instance: WOKCommands,
+    instance: Spacebot,
     guild: Guild | null
   ) => {
     const { description, syntax, names } = command

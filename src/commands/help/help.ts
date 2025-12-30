@@ -1,10 +1,10 @@
-import { Client, Message, MessageEmbed } from 'discord.js'
-import WOKCommands from '../..'
+import { Client, Message, EmbedBuilder } from 'discord.js'
+import Spacebot from '../..'
 import { ICallbackObject, ICommand } from '../../../typings'
 import getFirstEmbed from './!get-first-embed'
 import ReactionListener, { addReactions } from './!ReactionListener'
 
-const sendHelpMenu = (message: Message, instance: WOKCommands) => {
+const sendHelpMenu = (message: Message, instance: Spacebot) => {
   const { embed, reactions } = getFirstEmbed(message, instance)
 
   message.channel
@@ -25,7 +25,7 @@ module.exports = {
   maxArgs: 1,
   expectedArgs: '[command]',
 
-  init: (client: Client, instance: WOKCommands) => {
+  init: (client: Client, instance: Spacebot) => {
     client.on('messageReactionAdd', async (reaction, user) => {
       new ReactionListener(instance, reaction, user)
     })
@@ -64,7 +64,7 @@ module.exports = {
     }
 
     const description = ReactionListener.getHelp(command, instance, guild)
-    const embed = new MessageEmbed()
+    const embed = new EmbedBuilder()
       .setTitle(
         `${instance.displayName} ${instance.messageHandler.getEmbed(
           guild,

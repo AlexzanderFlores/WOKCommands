@@ -1,30 +1,47 @@
 {
-  "name": "wokcommands",
-  "version": "1.5.3",
+  "name": "spacebot",
+  "version": "2.0.0",
   "main": "dist/index.js",
   "typings": "./typings.d.ts",
   "scripts": {
     "tsc": "tsc -w --outDir dist --rootDir src --skipLibCheck",
     "compile": "tsc && node index.js",
-    "dev": "nodemon -e ts --exec \"npm run compile\""
+    "dev": "nodemon -e ts --exec \"npm run compile\"",
+    "build": "tsc",
+    "prepublishOnly": "npm run build"
   },
-  "keywords": [],
-  "author": "Alexzander Flores, WornOffKeys.com",
-  "license": "ISC",
+  "keywords": [
+    "discord",
+    "discord.js",
+    "bot",
+    "command-handler",
+    "slash-commands",
+    "discord-bot",
+    "framework"
+  ],
+  "author": "Spacebot Contributors",
+  "license": "MIT",
   "dependencies": {
-    "discord.js": "^13.1.0",
-    "dotenv": "^8.2.0",
-    "mongoose": "^6.0.10"
+    "discord.js": "^14.25.1",
+    "dotenv": "^16.4.7",
+    "mongoose": "^8.10.0"
   },
   "devDependencies": {
-    "@types/mongoose": "^5.10.1",
-    "@types/node": "^14.14.9",
-    "ts-node-dev": "^1.0.0",
-    "typescript": "^4.3.5"
+    "@types/node": "^22.10.5",
+    "ts-node-dev": "^2.0.0",
+    "typescript": "^5.7.2"
   },
-  "description": "An easy to use command handler for Discord.JS",
+  "description": "A modern, feature-rich Discord.js command handler with slash commands, permissions, cooldowns, and more",
   "repository": {
     "type": "git",
-    "url": "https://github.com/AlexzanderFlores/WOKCommands"
-  }
+    "url": "https://github.com/VicToMeyeZR/WOKCommands"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "files": [
+    "dist",
+    "typings.d.ts",
+    "messages.json"
+  ]
 }
